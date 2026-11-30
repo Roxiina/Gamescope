@@ -8,6 +8,10 @@ mon propre jeu sur Steam. GameScope rassemble les données qui permettent de
 comprendre ce qui fait le succès d'un jeu (genres et tags porteurs, prix, accueil des
 joueurs et de la presse, ventes) avant de me lancer.
 
+**Rapport professionnel E1 :** [rapport/Rapport E1 - GameScope.pdf](rapport/Rapport%20E1%20-%20GameScope.pdf)
+(version Word dans le même dossier). La suite du projet, le volet IA du bloc E2, se trouve
+dans le dépôt [Roxiina/Gamescope-IA](https://github.com/Roxiina/Gamescope-IA).
+
 ```
  Sources (6)                 Extraction (C1, C2)    Nettoyage (C3)        Stockage (C4)       Mise à disposition (C5)
  ─────────────               ──────────────────     ──────────────        ─────────────       ───────────────────────
