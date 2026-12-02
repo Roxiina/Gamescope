@@ -1,7 +1,7 @@
 # Registre des traitements de données personnelles - GameScope
 
 Registre tenu au titre de l'article 30 du RGPD, sur le modèle proposé par la CNIL.
-Dernière mise à jour : 22/10/2026.
+Dernière mise à jour : 02/12/2026 (ajout du service d'IA du bloc E2 : destinataire et transfert hors UE).
 
 ## Responsable du traitement
 
@@ -30,10 +30,10 @@ Dernière mise à jour : 22/10/2026.
 | **Données exclues (minimisation)** | steamid en clair, pseudo, avatar, URL du profil, nombre de jeux possédés, date de dernière connexion. Les e-mails et liens présents dans le texte sont masqués (`[email]`, `[lien]`). |
 | **Données sensibles (art. 9)** | Aucune collectée volontairement. Un texte libre peut en contenir de façon fortuite, d'où le masquage des coordonnées et la durée de conservation limitée. |
 | **Sources** | API publique du Steam Store (`appreviews`) ; jeu de données public Kaggle *Steam Reviews 2021* |
-| **Destinataires** | Équipe data du projet (rôle `gamescope_analyst`, lecture seule) ; API GameScope (rôle `gamescope_api`). Aucune cession à des tiers. |
-| **Transferts hors UE** | Aucun : base hébergée en France / UE |
+| **Destinataires** | Équipe data du projet (rôle `gamescope_analyst`, lecture seule) ; API GameScope (rôle `gamescope_api`). **Sous-traitant** depuis le bloc E2 : Anthropic (service d'IA Claude), qui reçoit uniquement le texte des avis pour en analyser le sentiment et les thèmes. Aucune cession à des tiers. |
+| **Transferts hors UE** | Base hébergée en France / UE. **Depuis le bloc E2**, le texte des avis (sans identifiant d'auteur, sans temps de jeu) est transmis à Anthropic, aux États-Unis, via son API. Encadrement : accord de traitement des données (DPA) d'Anthropic intégrant les clauses contractuelles types de la Commission européenne, à accepter et archiver à la création du compte. Selon les conditions commerciales de l'API, les données transmises ne servent pas à entraîner les modèles. |
 | **Durée de conservation** | **3 ans à compter de la collecte** (`collected_at`), puis suppression automatique. Un auteur sans plus aucun avis est supprimé. |
-| **Mesures de sécurité** | Pseudonymisation dès la collecte, avant toute écriture sur disque ; sel secret hors du code (`.env`, non versionné) ; rôles PostgreSQL à moindre privilège ; accès API authentifié (C5) ; journalisation des purges (`rgpd_log`) |
+| **Mesures de sécurité** | Minimisation des envois au service d'IA (texte seul, tronqué à 1 500 caractères), journaux du service sans texte d'avis ; pseudonymisation dès la collecte, avant toute écriture sur disque ; sel secret hors du code (`.env`, non versionné) ; rôles PostgreSQL à moindre privilège ; accès API authentifié (C5) ; journalisation des purges (`rgpd_log`) |
 | **Droits des personnes** | Information : page d'information du projet. Effacement et opposition : sur communication de son steamid, la personne obtient la suppression de tous ses avis (`rgpd_cleanup.py --erase-steamid`). Accès : sur la même base, extraction de ses avis. |
 
 ## Traitement n°2 : gestion des comptes d'accès à l'API
