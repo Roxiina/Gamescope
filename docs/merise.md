@@ -125,6 +125,10 @@ de passage systématiques :
 
 Notation : clé primaire <u>soulignée</u>, clé étrangère précédée de `#`.
 
+![MLD GameScope](img/mld.png)
+
+*Diagramme généré par `docs/diagrams/draw_mld_mpd.py` à partir du script SQL réel.*
+
 ```
 game (app_id, name, release_date, price_eur, price_initial_eur, discount_pct, is_free,
       required_age, owners_min, owners_max, metacritic_score, positive_reviews,
@@ -207,6 +211,10 @@ Script : [`database/init/01_schema.sql`](../database/init/01_schema.sql) (tables
 contraintes, index) et [`database/init/02_roles.sh`](../database/init/02_roles.sh)
 (rôles d'accès).
 
+![MPD GameScope](img/mpd.png)
+
+*Diagramme généré par `docs/diagrams/draw_mld_mpd.py` à partir de `01_schema.sql` : il ne peut pas diverger de la base réelle.*
+
 | Mécanisme | Mise en œuvre | Rôle |
 |---|---|---|
 | Clés primaires | `PRIMARY KEY` | unicité, index automatique |
@@ -240,3 +248,7 @@ GROUP BY ge.name
 ORDER BY nb_jeux DESC
 LIMIT 5;
 ```
+
+## Document à imprimer
+
+Les trois modèles sont réunis dans [Merise GameScope - MCD MLD MPD.pdf](Merise%20GameScope%20-%20MCD%20MLD%20MPD.pdf).
